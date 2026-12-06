@@ -8,7 +8,7 @@ export const EASE_IN_OUT = [0.77, 0, 0.175, 1] as const
 export const EASE_DRAWER = [0.32, 0.72, 0, 1] as const
 
 export type CharmName = 'star' | 'flower' | 'heart' | 'pill' | 'padlock' | 'clearstar' | 'plane' | 'bolt' | 'cake' | 'carabiner'
-export const charmSrc = (n: CharmName) => `${import.meta.env.BASE_URL}img/charm-${n}.png`
+export const charmSrc = (n: CharmName) => `${import.meta.env.BASE_URL}img/charm-${n}.webp`
 
 /* ---------- Icons (1.5–2px strokes to match Geist weights) ---------- */
 export const Icon = {
@@ -132,7 +132,7 @@ export function Headline({ parts, className = 'title', size = 34 }: { parts: Tok
 export function Charm({ name, size, drop = false, idle = false, delay = 0, style, onLanded }: {
   name: CharmName | 'keychain' | 'star-render'; size: number; drop?: boolean; idle?: boolean; delay?: number; style?: CSSProperties; onLanded?: () => void
 }) {
-  const src = name === 'keychain' ? `${import.meta.env.BASE_URL}img/keychain.png` : name === 'star-render' ? `${import.meta.env.BASE_URL}img/star-render.png` : charmSrc(name)
+  const src = name === 'keychain' ? `${import.meta.env.BASE_URL}img/keychain.webp` : name === 'star-render' ? `${import.meta.env.BASE_URL}img/star-render.webp` : charmSrc(name)
   return <SwingImg src={src} size={size} drop={drop} idle={idle} delay={delay} style={style} onLanded={onLanded} />
 }
 
