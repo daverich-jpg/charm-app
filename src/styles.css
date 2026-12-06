@@ -140,16 +140,19 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 /* ---------- Cards & rows ---------- */
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
 .opt {
-  text-align: left; width: 100%; padding: 14px 15px 15px; display: flex; flex-direction: column; gap: 0;
+  text-align: left; width: 100%; padding: 16px 15px 12px 15px; display: flex; flex-direction: column; gap: 0;
   transition: border-color 180ms ease, transform 160ms var(--ease-out);
 }
 .opt:active { transform: scale(0.985); }
-.opt.on { border-color: var(--yellow); }
+.opt.on { border-color: var(--yellow); padding: 14px 15px 15px 17px;
+  /* Figma: five stacked drop shadows on the selected card */
+  box-shadow: 0 10px 21px rgba(0,0,0,.03), 0 39px 39px rgba(0,0,0,.02), 0 87px 52px rgba(0,0,0,.01), 0 154px 62px rgba(0,0,0,0), 0 241px 68px rgba(0,0,0,0);
+  transition: border-color 180ms ease, transform 160ms var(--ease-out), box-shadow 200ms ease; }
 .opt .row { display: flex; align-items: center; gap: 8px; height: 46px; }
 .opt .t { font-weight: 600; font-size: 16px; line-height: 21px; }
 .opt .d { font-size: 14px; line-height: 18px; color: var(--text-2); margin-top: 4px; }
 .radio { margin-left: auto; width: 24px; height: 24px; border-radius: 12px; border: 1.5px solid var(--line); flex: none; display: grid; place-items: center; transition: border-color 160ms ease, background-color 160ms ease; }
-.radio svg { opacity: 0; transform: scale(0.6); transition: transform 220ms var(--ease-out), opacity 160ms ease; }
+.radio svg { opacity: 0; transform: scale(0.6); margin-top: 0.5px; transition: transform 220ms var(--ease-out), opacity 160ms ease; }
 .on .radio { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
 .on .radio svg { opacity: 1; transform: scale(1); }
 .expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 240ms var(--ease-out), opacity 200ms ease; opacity: 0; }

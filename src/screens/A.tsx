@@ -40,7 +40,7 @@ const OPTIONS: { id: Intent; t: string; d: string; charm: CharmName }[] = [
   { id: 'bills', t: 'Staying on top of bills', d: 'Never get caught out', charm: 'pill' },
 ]
 export function IntentScreen() {
-  const { s, set, go } = useApp()
+  const { s, set, go, framed } = useApp()
   return (
     <div className="screen" style={{ paddingBottom: 18 }}>
       <div className="main">
@@ -64,7 +64,7 @@ export function IntentScreen() {
                   <div className={`expand ${on ? 'open' : ''}`}>
                     <div>
                       <div className="box" style={{ marginTop: 23, height: 48, borderRadius: 12, background: 'var(--black)', border: 0, padding: '0 14px', fontSize: 16 }} onClick={e => e.stopPropagation()}>
-                        <input value={s.goalName} aria-label="Name your goal" onChange={e => set({ goalName: e.target.value })} style={{ fontSize: 16 }} />
+                        <input value={s.goalName} aria-label="Name your goal" autoFocus={framed && on} onChange={e => set({ goalName: e.target.value })} style={{ fontSize: 16, caretColor: '#fff' }} />
                       </div>
                     </div>
                   </div>

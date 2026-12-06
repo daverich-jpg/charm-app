@@ -15,9 +15,15 @@ export const Icon = {
   chevron: (p: { size?: number }) => (
     <svg width={p.size ?? 24} height={p.size ?? 24} viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
   ),
-  check: (p: { size?: number; w?: number }) => (
-    <svg width={p.size ?? 14} height={p.size ?? 14} viewBox="0 0 14 14" fill="none"><path d="M2.5 7.4l3 3 6-6.6" stroke="currentColor" strokeWidth={p.w ?? 2.4} strokeLinecap="round" strokeLinejoin="round" /></svg>
-  ),
+  /** The Figma tick: an 11×8.5 path, 2.4 stroke, round caps and joins. `size` scales it (default is the Figma size). */
+  check: (p: { size?: number; w?: number }) => {
+    const k = p.size ? p.size / 11 : 1
+    return (
+      <svg width={11 * k} height={8.5 * k} viewBox="0 0 11 8.5" fill="none" style={{ overflow: 'visible', display: 'block' }} aria-hidden>
+        <path d="M0 4.5L4 8.5L11 0" stroke="currentColor" strokeWidth={(p.w ?? 2.4) / k} strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    )
+  },
   lock: () => (
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="8" width="12" height="8" rx="2.4" stroke="currentColor" strokeWidth="1.6" /><path d="M5.8 8V6a3.2 3.2 0 016.4 0v2" stroke="currentColor" strokeWidth="1.6" /></svg>
   ),
