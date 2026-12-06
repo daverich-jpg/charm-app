@@ -48,9 +48,9 @@ export const Icon = {
 
 /* ---------- Status bar ---------- */
 export function StatusBar() {
-  const { framed } = useApp()
+  const { framed, nav } = useApp()
   return (
-    <div className="statusbar">
+    <div className={`statusbar ${nav.id === 'welcome' ? 'dark' : ''}`}>
       {framed && <span>9:41</span>}
       {framed && (
         <span className="levels" aria-hidden>
@@ -65,34 +65,15 @@ export function StatusBar() {
 
 /* ---------- Persistent header: back, progress, background-check pill ---------- */
 export function Header() {
-  const { nav, back, s } = useApp()
+  const { nav, back } = useApp()
   const m = META[nav.id]
-  const showPill = nav.id === 'faceid' || nav.id === 'goal' || nav.id === 'passcode'
   return (
     <div className={`header ${m.header === false ? 'hidden' : ''}`}>
       <button className="back" aria-label="Back" aria-hidden={!m.back} tabIndex={m.back ? 0 : -1} onClick={back}><Icon.chevron /></button>
       <div className="progress" aria-label={`Step ${m.stage ?? 0} of 4`}>
         {[1, 2, 3, 4].map(i => <span key={i} className={(m.stage ?? 0) >= i ? 'on' : ''}><i /></span>)}
       </div>
-      <div className="pillslot">
-        <AnimatePresence initial={false}>
-          {showPill && s.check !== 'idle' && <CheckPill key="pill" verified={s.check === 'verified'} />}
-        </AnimatePresence>
-      </div>
     </div>
-  )
-}
-
-function CheckPill({ verified }: { verified: boolean }) {
-  return (
-    <motion.div className="pill" initial={{ opacity: 0, transform: 'scale(0.92)' }} animate={{ opacity: 1, transform: 'scale(1)' }} exit={{ opacity: 0, transform: 'scale(0.92)' }} transition={{ duration: 0.2, ease: EASE_OUT }} role="status" aria-live="polite">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span key={verified ? 'v' : 'c'} style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}
-          initial={{ opacity: 0, filter: 'blur(3px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, filter: 'blur(3px)' }} transition={{ duration: 0.2 }}>
-          <span className={`dot ${verified ? 'ok' : 'pulse'}`} />{verified ? 'ID verified' : 'ID check'}
-        </motion.span>
-      </AnimatePresence>
-    </motion.div>
   )
 }
 
@@ -108,7 +89,7 @@ export const St = ({ i = 0, children, className = '', style }: { i?: number; chi
 )
 
 /* ---------- Headline with inline symbols:  "saving (★) for?"  ---------- */
-export type Tok = string | { charm: CharmName } | '->' | '\n'
+export type Tok = string | { charm: CharmName; size?: number } | '->' | '\n'
 export function Headline({ parts, className = 'title', size = 34 }: { parts: Tok[]; className?: string; size?: number }) {
   const lines: Tok[][] = [[]]
   parts.forEach(p => (p === '\n' ? lines.push([]) : lines[lines.length - 1].push(p)))
@@ -118,8 +99,8 @@ export function Headline({ parts, className = 'title', size = 34 }: { parts: Tok
       {lines.map((l, i) => (
         <span className="inline-row" key={i} aria-hidden>
           {l.map((t, j) =>
-            typeof t === 'string' ? (t === '->' ? <span key={j}>→</span> : <span key={j}>{t}</span>) : (
-              <span className="paren" key={j}>(<SwingImg src={charmSrc(t.charm)} size={Math.round(size * 1.45)} tapOnly />)</span>
+            typeof t === 'string' ? (t === '->' ? <span key={j} className="arrow">→</span> : <span key={j}>{t}</span>) : (
+              <span className="paren" key={j}>(<SwingImg src={charmSrc(t.charm)} size={t.size ?? Math.round(size * 1.47)} tapOnly />)</span>
             ),
           )}
         </span>

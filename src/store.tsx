@@ -26,7 +26,7 @@ export const META: Record<ScreenId, { stage?: number; back?: boolean; header?: b
   unreadable: { stage: 2, back: true, label: '15 ID unreadable' },
   notyet: { header: false, label: '16 Not yet' },
   passcode: { stage: 3, back: true, label: '17 Passcode' },
-  review: { stage: 2, back: false, label: '18 Checking by hand' },
+  review: { stage: 2, back: true, label: '18 Checking by hand' },
 }
 
 export const ORDER: ScreenId[] = ['welcome', 'intent', 'phone', 'code', 'name', 'why', 'scan', 'selfie', 'checking', 'faceid', 'goal', 'move', 'unlocked', 'home', 'unreadable', 'notyet', 'passcode', 'review']
@@ -84,11 +84,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [dir, setDir] = useState<1 | -1>(1)
   const [toastMsg, setToast] = useState<Ctx['toastMsg']>(null)
   const timer = useRef<number | undefined>(undefined)
-  const [framed, setFramed] = useState(() => !window.matchMedia('(max-width: 520px)').matches)
+  const BARE = new URLSearchParams(location.search).has('bare')
+  const [framed, setFramed] = useState(() => BARE || !window.matchMedia('(max-width: 520px)').matches)
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 520px)')
-    const on = () => setFramed(!mq.matches)
+    const on = () => setFramed(BARE || !mq.matches)
     mq.addEventListener('change', on)
     return () => mq.removeEventListener('change', on)
   }, [])

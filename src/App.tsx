@@ -71,7 +71,7 @@ function PhoneShell() {
         <p className="sub" style={{ margin: '10px 0 20px' }}>Nothing's wrong with you. A person on our team will check it, usually within a few hours.</p>
         <Btn onClick={() => { set({ check: 'idle' }); go('review') }}>See what happens next</Btn>
       </Sheet>
-      {framed && <div className="home-ind" />}
+      {framed && <div className={`home-ind ${nav.id === 'welcome' ? 'dark' : ''}`} />}
     </div>
   )
 }
