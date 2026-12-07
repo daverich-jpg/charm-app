@@ -20,13 +20,13 @@ export function Welcome() {
       <St i={4} style={{ position: 'absolute', left: 24, right: 24, top: Y(526) }}>
         <p className="serif" style={{ fontSize: 38, lineHeight: '38px', textAlign: 'center' }}>Make your own luck.</p>
       </St>
-      <St i={5} style={{ position: 'absolute', left: 24, right: 24, top: Y(576), textAlign: 'center', fontSize: 17, lineHeight: '26px', color: 'rgba(255,255,255,.6)' }}>
+      <St i={5} style={{ position: 'absolute', left: 24, right: 24, top: Y(576), textAlign: 'center', fontSize: 17, lineHeight: '26px', color: '#cccccc' }}>
         <p>Save up for the stuff you actually want.</p>
         <p>Hit a goal → earn a charm</p>
       </St>
       <div style={{ position: 'absolute', left: 24, right: 24, top: Y(696), display: 'flex', flexDirection: 'column', gap: 18 }}>
         <St i={6}><Btn onClick={() => go('intent')}>Get started</Btn></St>
-        <St i={7}><Link onClick={() => toast('Log in isn’t part of this prototype')} style={{ color: 'rgba(255,255,255,.6)' }}>I already have an account</Link></St>
+        <St i={7}><Link onClick={() => toast('Log in isn’t part of this prototype')} style={{ color: '#cccccc' }}>I already have an account</Link></St>
       </div>
     </div>
   )
@@ -285,7 +285,7 @@ export function Scan() {
           </motion.div>
         </AnimatePresence>
       </div>
-      <p style={{ position: 'absolute', left: 24, right: 24, top: Y(706), textAlign: 'center', fontSize: 15, lineHeight: '20px', color: 'var(--text-3)' }}>Glare? Step away from overhead lights.</p>
+      <p style={{ position: 'absolute', left: 24, right: 24, top: Y(706), textAlign: 'center', fontSize: 15, lineHeight: '20px', color: 'var(--text-2)' }}>Glare? Step away from overhead lights.</p>
       <div style={{ position: 'absolute', left: 24, right: 24, top: Y(800) }}><Link onClick={trouble}>Having trouble?</Link></div>
     </div>
   )
@@ -321,12 +321,12 @@ export function Selfie() {
           <ellipse cx="135" cy="159" rx="75" ry="95" fill="#3a3a3a" />
           <ellipse cx="135" cy="304" rx="110" ry="60" fill="#3a3a3a" />
         </motion.g>
-        <ellipse cx="135" cy="170" rx="135" ry="170" stroke="#3a3a3a" strokeWidth="6" fill="none" />
+        <ellipse cx="135" cy="170" rx="135" ry="170" stroke="#6b6b6b" strokeWidth="6" fill="none" />
         <ellipse cx="135" cy="170" rx="170" ry="135" transform="rotate(-90 135 170)" pathLength={1} stroke="var(--yellow)" strokeWidth="6" fill="none" strokeLinecap="round"
           strokeDasharray="1 1" strokeDashoffset={1 - p} opacity={p > 0.005 ? 1 : 0} />
       </svg>
       <p style={{ position: 'absolute', left: 24, right: 24, top: Y(614), textAlign: 'center', color: 'var(--yellow)', fontWeight: 600, fontSize: 15, lineHeight: '20px', fontVariantNumeric: 'tabular-nums' }} role="progressbar" aria-valuenow={Math.round(p * 100)}>{Math.round(p * 100)}%</p>
-      <p style={{ position: 'absolute', left: 24, right: 24, top: Y(670), textAlign: 'center', fontSize: 15, lineHeight: '20px', color: 'var(--text-3)' }}>Good light. Hats and sunglasses off.</p>
+      <p style={{ position: 'absolute', left: 24, right: 24, top: Y(670), textAlign: 'center', fontSize: 15, lineHeight: '20px', color: 'var(--text-2)' }}>Good light. Hats and sunglasses off.</p>
       <div style={{ position: 'absolute', left: 24, right: 24, top: Y(800) }}><Link onClick={() => go('unreadable')}>Having trouble?</Link></div>
     </div>
   )

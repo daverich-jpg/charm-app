@@ -6,9 +6,9 @@ import { Btn, Charm, charmSrc, CountUp, EASE_OUT, Headline, Icon, Link, NumberEn
 /** Figma y → viewport y (the viewport always starts at y=130, under the header row). */
 const Y = (y: number) => y - 130
 const abs = (x: number, y: number, extra: CSSProperties = {}): CSSProperties => ({ position: 'absolute', left: x, top: Y(y), ...extra })
-/** Empty charm slot: 48×48, radius 16, 1px #3A3A3A with a 4/4 dash (as in Figma) */
+/** Empty charm slot: 48×48, radius 16, 1px #6B6B6B (outline token) with a 4/4 dash (as in Figma) */
 const EmptySlot = ({ fill }: { fill: string }) => (
-  <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden style={{ position: 'absolute', inset: 0 }}><rect x=".5" y=".5" width="47" height="47" rx="15.5" fill={fill} stroke="#3A3A3A" strokeDasharray="4 4" /></svg>
+  <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden style={{ position: 'absolute', inset: 0 }}><rect x=".5" y=".5" width="47" height="47" rx="15.5" fill={fill} stroke="#6B6B6B" strokeDasharray="4 4" /></svg>
 )
 const FlatStar = ({ size = 28 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden><path d="M14 2.6l3.3 6.9 7.5 1-5.5 5.2 1.4 7.5L14 19.6l-6.7 3.6 1.4-7.5L3.2 10.5l7.5-1z" fill="var(--yellow)" stroke="var(--yellow)" strokeWidth="2.2" strokeLinejoin="round" /></svg>
@@ -449,7 +449,7 @@ export function Review() {
               <div key={st.t} style={{ position: 'absolute', left: 19, right: 19, top: 25 + i * 68, display: 'flex', gap: 16 }}>
                 {st.s === 'done' ? <span className="tick"><Icon.check /></span>
                   : st.s === 'now' ? <span style={{ width: 28, height: 28, borderRadius: 14, background: 'var(--yellow)', display: 'grid', placeItems: 'center', flex: 'none' }}><span style={{ width: 8, height: 8, borderRadius: 4, background: 'var(--black)', animation: 'pulse 1.4s ease-in-out infinite' }} /></span>
-                  : <span style={{ width: 28, height: 28, borderRadius: 14, background: 'var(--surface)', border: '2px solid var(--line)', flex: 'none' }} />}
+                  : <span style={{ width: 28, height: 28, borderRadius: 14, background: 'var(--surface)', border: '2px solid var(--outline)', flex: 'none' }} />}
                 <div style={{ marginTop: -2 }}><div style={{ fontSize: 17, lineHeight: '22px', fontWeight: st.s === 'next' ? 500 : 600, color: st.s === 'next' ? 'var(--text-2)' : '#fff' }}>{st.t}</div><div style={{ fontSize: 14, lineHeight: '18px', color: 'var(--text-2)', marginTop: 2 }}>{st.d}</div></div>
               </div>
             ))}
