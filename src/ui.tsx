@@ -1,5 +1,7 @@
 import { animate, AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowLeft01Icon, BirthdayCakeIcon, Clock01Icon, Delete02Icon, FaceIdIcon, Home03Icon, IdentityCardIcon, SentIcon, SquareLock02Icon, Target02Icon, UserIcon } from '@hugeicons/core-free-icons'
 import { META, useApp } from './store'
 
 const STILL = new URLSearchParams(location.search).has('still')
@@ -12,10 +14,7 @@ export const charmSrc = (n: CharmName) => `${import.meta.env.BASE_URL}img/charm-
 
 /* ---------- Icons (1.5–2px strokes to match Geist weights) ---------- */
 export const Icon = {
-  chevron: (p: { size?: number }) => (
-    <svg width={p.size ?? 24} height={p.size ?? 24} viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-  ),
-  /** The Figma tick: an 11×8.5 path, 2.4 stroke, round caps and joins. `size` scales it (default is the Figma size). */
+  chevron: (p: { size?: number; sw?: number }) => <HugeiconsIcon icon={ArrowLeft01Icon} size={p.size ?? 24} strokeWidth={p.sw ?? 2} color="currentColor" />,
   check: (p: { size?: number; w?: number }) => {
     const k = p.size ? p.size / 11 : 1
     return (
@@ -24,30 +23,19 @@ export const Icon = {
       </svg>
     )
   },
-  lock: () => (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="8" width="12" height="8" rx="2.4" stroke="currentColor" strokeWidth="1.6" /><path d="M5.8 8V6a3.2 3.2 0 016.4 0v2" stroke="currentColor" strokeWidth="1.6" /></svg>
-  ),
+  lock: (p: { size?: number; sw?: number }) => <HugeiconsIcon icon={SquareLock02Icon} size={p.size ?? 18} strokeWidth={p.sw ?? 1.8} color="currentColor" />,
   del: () => (
     <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><path d="M9 2h15a2 2 0 012 2v12a2 2 0 01-2 2H9L2 10l7-8z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="M13 7l6 6M19 7l-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
   ),
-  id: () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="currentColor" strokeWidth="1.8" /><circle cx="8.5" cy="11" r="2" stroke="currentColor" strokeWidth="1.6" /><path d="M5.8 15.6c.6-1.4 1.6-2 2.7-2s2.1.6 2.7 2M14 10h4M14 13.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-  ),
-  face: (p: { size?: number; sw?: number }) => (
-    <svg width={p.size ?? 24} height={p.size ?? 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={p.sw ?? 1.8} strokeLinecap="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2" /><path d="M9 9.5v1M15 9.5v1M12 9.5v3.2h-1M9.5 15.5c1.5 1.2 3.5 1.2 5 0" /></svg>
-  ),
-  clock: () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.8" /><path d="M12 7.5V12l3 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
-  ),
-  bin: () => (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M3.5 5.5h13M8 5.5V4h4v1.5M5 5.5l.8 10.5h8.4L15 5.5M8.5 8.5v5M11.5 8.5v5" /></svg>
-  ),
-  cake: () => (
-    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M4 18V12h14v6M2.5 18h17M4 14.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 5 0M11 12V9M11 6.5c-.8-.8-.8-1.8 0-3 .8 1.2.8 2.2 0 3z" /></svg>
-  ),
-  home: (p: { on?: boolean }) => (
-    <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3.3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.7l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill={p.on ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
-  ),
+  id: (p: { size?: number; sw?: number }) => <HugeiconsIcon icon={IdentityCardIcon} size={p.size ?? 24} strokeWidth={p.sw ?? 1.8} color="currentColor" />,
+  face: (p: { size?: number; sw?: number }) => <HugeiconsIcon icon={FaceIdIcon} size={p.size ?? 24} strokeWidth={p.sw ?? 1.8} color="currentColor" />,
+  clock: (p: { size?: number; sw?: number }) => <HugeiconsIcon icon={Clock01Icon} size={p.size ?? 24} strokeWidth={p.sw ?? 1.8} color="currentColor" />,
+  bin: (p: { size?: number; sw?: number }) => <HugeiconsIcon icon={Delete02Icon} size={p.size ?? 20} strokeWidth={p.sw ?? 1.8} color="currentColor" />,
+  cake: (p: { size?: number; sw?: number }) => <HugeiconsIcon icon={BirthdayCakeIcon} size={p.size ?? 22} strokeWidth={p.sw ?? 1.8} color="currentColor" />,
+  home: (p: { size?: number; sw?: number }) => <HugeiconsIcon icon={Home03Icon} size={p.size ?? 24} strokeWidth={p.sw ?? 1.8} color="currentColor" />,
+  goals: (p: { size?: number; sw?: number }) => <HugeiconsIcon icon={Target02Icon} size={p.size ?? 24} strokeWidth={p.sw ?? 1.8} color="currentColor" />,
+  send: (p: { size?: number; sw?: number }) => <HugeiconsIcon icon={SentIcon} size={p.size ?? 24} strokeWidth={p.sw ?? 1.8} color="currentColor" />,
+  me: (p: { size?: number; sw?: number }) => <HugeiconsIcon icon={UserIcon} size={p.size ?? 24} strokeWidth={p.sw ?? 1.8} color="currentColor" />,
   circle: () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" /></svg>,
   arrow: () => <span aria-hidden>→</span>,
 }

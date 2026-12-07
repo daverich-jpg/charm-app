@@ -349,7 +349,7 @@ export function Home() {
         {['Home', 'Goals', 'Send', 'Me'].map((t, i) => (
           <button key={t} onClick={() => { setTab(i); if (i) toast(`${t} isn’t part of this prototype`) }} aria-current={tab === i}
             style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, fontSize: 12, lineHeight: '16px', fontWeight: tab === i ? 600 : 500, color: tab === i ? '#fff' : 'var(--text-2)' }}>
-            <span style={{ color: tab === i ? '#fff' : 'var(--text-3)', height: 24 }}>{tab === i ? <Icon.home on /> : <Icon.circle />}</span>{t}
+            <span style={{ color: tab === i ? '#fff' : 'var(--text-3)', height: 24, transition: 'color 150ms ease' }}>{[<Icon.home />, <Icon.goals />, <Icon.send />, <Icon.me />][i]}</span>{t}
           </button>
         ))}
       </nav>
