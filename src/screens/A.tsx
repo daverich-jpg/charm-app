@@ -3,30 +3,36 @@ import { useEffect, useRef, useState } from 'react'
 import { ageOn, dobDate, GOAL_DEFAULTS, useApp, type Intent } from '../store'
 import { Btn, Charm, charmSrc, EASE_OUT, Headline, Icon, Link, NumberEntry, Sheet, St, type CharmName } from '../ui'
 
+import WORDMARK from '../wordmark-paths.json'
+
 const BASE = import.meta.env.BASE_URL
 /** Screens without auto-layout in Figma are placed by their Figma y. The viewport starts at y=130. */
 const Y = (y: number) => y - 130
 
-/* 01 ─ Welcome (Figma 978:188) */
+/* 01 ─ Welcome (Figma 1065:3325) */
+// White wordmark + two sticker stars, straight from Figma's paths (Group 14: 385×149 at 3,99).
+const WM = WORDMARK as { letters: string[]; stars: [string, string][] }
 export function Welcome() {
   const { go, toast } = useApp()
   return (
     <div className="screen abs">
-      <motion.img src={`${BASE}img/wordmark.svg`} alt="charm" style={{ position: 'absolute', left: 2, top: Y(118), width: 385, height: 99 }}
-        initial={{ opacity: 0, transform: 'translateY(12px)' }} animate={{ opacity: 1, transform: 'translateY(0px)' }} transition={{ duration: 0.4, ease: EASE_OUT }} />
-      <div style={{ position: 'absolute', left: 65, top: Y(176) }}>
-        <Charm name="keychain" size={260} drop delay={0.15} idle style={{ width: 260, height: 350 }} />
+      <svg className="wm-group" style={{ position: 'absolute', left: 2, top: Y(99), width: 385.79, height: 149.45 }} viewBox="0 0 512.057 198.369" aria-label="charm" role="img">
+        {WM.letters.map((d, i) => <path key={i} className="wm-letter" style={{ ['--i' as string]: i }} d={d} fill="#fff" />)}
+        {WM.stars.map(([id, d], i) => <path key={id} className="wm-star" style={{ ['--i' as string]: i }} d={d} fill={id === 'Star 1' ? '#FD7603' : '#99C737'} />)}
+      </svg>
+      <div style={{ position: 'absolute', left: 88, top: Y(193) }}>
+        <Charm name="keychain" size={216} drop delay={0.5} idle style={{ width: 216, height: 291 }} />
       </div>
-      <St i={4} style={{ position: 'absolute', left: 24, right: 24, top: Y(526) }}>
-        <p className="serif" style={{ fontSize: 38, lineHeight: '38px', textAlign: 'center' }}>Make your own luck.</p>
+      <St i={8} style={{ position: 'absolute', left: 24, right: 24, top: Y(504) }}>
+        <p style={{ fontFamily: 'var(--f-serif)', fontStyle: 'normal', fontSize: 38, lineHeight: '38px', textAlign: 'center' }}>Make your own luck.</p>
       </St>
-      <St i={5} style={{ position: 'absolute', left: 24, right: 24, top: Y(576), textAlign: 'center', fontSize: 17, lineHeight: '26px', color: '#cccccc' }}>
+      <St i={9} style={{ position: 'absolute', left: 24, right: 24, top: Y(554), textAlign: 'center', fontSize: 17, lineHeight: '26px', color: '#cccccc' }}>
         <p>Save up for the stuff you actually want.</p>
         <p>Hit a goal → earn a charm</p>
       </St>
       <div style={{ position: 'absolute', left: 24, right: 24, top: Y(696), display: 'flex', flexDirection: 'column', gap: 18 }}>
-        <St i={6}><Btn onClick={() => go('intent')}>Get started</Btn></St>
-        <St i={7}><Link onClick={() => toast('Log in isn’t part of this prototype')} style={{ color: '#cccccc' }}>I already have an account</Link></St>
+        <St i={10}><Btn onClick={() => go('intent')}>Get started</Btn></St>
+        <St i={11}><Link onClick={() => toast('Log in isn’t part of this prototype')} style={{ color: '#cccccc' }}>I already have an account</Link></St>
       </div>
     </div>
   )

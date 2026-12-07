@@ -11,7 +11,8 @@ const EmptySlot = ({ fill }: { fill: string }) => (
   <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden style={{ position: 'absolute', inset: 0 }}><rect x=".5" y=".5" width="47" height="47" rx="15.5" fill={fill} stroke="#6B6B6B" strokeDasharray="4 4" /></svg>
 )
 const FlatStar = ({ size = 28 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden><path d="M14 2.6l3.3 6.9 7.5 1-5.5 5.2 1.4 7.5L14 19.6l-6.7 3.6 1.4-7.5L3.2 10.5l7.5-1z" fill="var(--yellow)" stroke="var(--yellow)" strokeWidth="2.2" strokeLinejoin="round" /></svg>
+  // Figma's slot star (1065:3366): a 28px star node whose drawn shape is 21.8×20.9, sitting 1px above centre
+  <svg width={size * 21.8085 / 28} height={size * 20.947 / 28} viewBox="0 0 21.8085 20.947" style={{ display: 'block', marginTop: -1 }} aria-hidden><path d="M9.02112 1.17061C9.79143 -0.390204 12.0171 -0.390204 12.7874 1.17061L14.5302 4.70179C14.836 5.32159 15.4273 5.75119 16.1113 5.85058L20.0082 6.41683C21.7307 6.66712 22.4185 8.78386 21.1721 9.99879L18.3523 12.7474C17.8573 13.2299 17.6315 13.925 17.7483 14.6062L18.414 18.4874C18.7082 20.2029 16.9076 21.5111 15.367 20.7011L11.8815 18.8687C11.2697 18.5471 10.5388 18.5471 9.92705 18.8687L6.44157 20.7011C4.90095 21.5111 3.10034 20.2029 3.39457 18.4874L4.06024 14.6062C4.17708 13.925 3.95123 13.2299 3.45629 12.7474L0.63647 9.99879C-0.609915 8.78386 0.0778553 6.66712 1.80032 6.41683L5.69721 5.85058C6.3812 5.75119 6.97249 5.3216 7.27838 4.70179L9.02112 1.17061Z" fill="var(--yellow)" /></svg>
 )
 
 /* The background ID check, as a pill (Figma: 31 tall, SemiBold 13) */
@@ -48,8 +49,8 @@ export function FaceId() {
           <St i={1}><h1 className="title">Your face is<br />your password</h1></St>
           <St i={2}><p className="sub">Turn on Face ID so only you can open Charm. Nothing to remember.</p></St>
         </div>
-        <St i={3} className="content"><div className="card" style={{ height: 76, display: 'flex', alignItems: 'center', gap: 18, padding: '0 18px 0 22px', textAlign: 'left', fontSize: 14, fontWeight: 500, lineHeight: '20px' }}>
-          <span style={{ flex: 'none' }}><Icon.lock /></span>We'll never ask for your passcode or Face ID by text, email or phone.
+        <St i={3} className="content"><div className="card" style={{ height: 76, display: 'flex', alignItems: 'center', gap: 14, padding: '0 18px 0 18px', textAlign: 'left', fontSize: 14, fontWeight: 500, lineHeight: '20px' }}>
+          <span style={{ flex: 'none', width: 24, height: 24, display: 'grid', placeItems: 'center' }}><Icon.lock size={20} /></span>We'll never ask for your passcode or Face ID by text, email or phone.
         </div></St>
       </div>
       <div className="cta">
@@ -224,7 +225,7 @@ export function Move() {
   )
 }
 
-/* 13 ─ Charm unlocked: the payoff, the only bounce in the app (Figma 978:229) */
+/* 13 ─ Charm unlocked: the payoff, the only bounce in the app (Figma 1065:3357) */
 export function Unlocked() {
   const { s, set, go, back, toast } = useApp()
   const [landed, setLanded] = useState(false)
@@ -244,45 +245,76 @@ export function Unlocked() {
   }
   return (
     <div className="screen abs">
-      <motion.div style={abs(24, 95)} animate={fail ? { transform: 'translateY(520px) rotate(28deg)', opacity: 0 } : {}} transition={{ duration: 0.7, ease: [0.55, 0, 0.9, 0.4] }}>
-        <Charm name="star-render" size={342} drop delay={0.1} onLanded={() => setLanded(true)} />
+      {/* the charm: flower cut-out 240×240 at (75,70), soft blue glow behind, four blue stars around (Figma 1065:3373) */}
+      <motion.div style={{ ...abs(0, 0), width: 390, height: 330, top: Y(0) }} animate={fail ? { transform: 'translateY(520px) rotate(18deg)', opacity: 0 } : {}} transition={{ duration: 0.7, ease: [0.55, 0, 0.9, 0.4] }}>
+        <div style={{ position: 'absolute', left: 175, top: 176, width: 37, height: 37, borderRadius: '50%', background: '#7CC4FF', filter: 'blur(40px)', opacity: landed ? 1 : 0, transition: 'opacity 400ms ease' }} />
+        <BlueStars show={landed} />
+        <div style={{ position: 'absolute', left: 75, top: 70 }}>
+          <Charm name="flower" size={240} drop delay={0.1} onLanded={() => setLanded(true)} />
+        </div>
       </motion.div>
       <AnimatePresence mode="wait" initial={false}>
         {!fail ? (
-          <motion.div key="ok" style={{ ...abs(24, 383), right: 24, textAlign: 'center' }} exit={{ opacity: 0, filter: 'blur(4px)' }} transition={{ duration: 0.2 }}>
+          <motion.div key="ok" style={{ ...abs(24, 338), right: 24, textAlign: 'center' }} exit={{ opacity: 0, filter: 'blur(4px)' }} transition={{ duration: 0.2 }}>
             <St i={4}><p className="serif" style={{ fontSize: 44, lineHeight: '57px', color: 'var(--yellow)' }}>Charm unlocked</p></St>
             <St i={5}><h1 className="title" style={{ fontSize: 36, lineHeight: '43px' }}>First {money2(s.amount).replace('.00', '')} saved</h1></St>
-            <St i={6}><p style={{ fontSize: 16, lineHeight: '21px', color: 'var(--text-2)', marginTop: 16 }}>You're {pct}% of the way to {s.goalName}.<br />Charms mark every goal you hit.</p></St>
+            <St i={6}><p style={{ fontSize: 14, lineHeight: '18px', color: 'var(--text-2)', marginTop: 40 }}>You're {pct}% of the way to {s.goalName}.<br />Charms mark every goal you hit.</p></St>
           </motion.div>
         ) : (
-          <motion.div key="f" style={{ ...abs(24, 400), right: 24, textAlign: 'center' }} initial={{ opacity: 0, filter: 'blur(4px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} transition={{ duration: 0.25, delay: 0.3 }}>
+          <motion.div key="f" style={{ ...abs(24, 380), right: 24, textAlign: 'center' }} initial={{ opacity: 0, filter: 'blur(4px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} transition={{ duration: 0.25, delay: 0.3 }}>
             <h1 className="title">That didn't go through</h1>
             <p className="sub" style={{ marginTop: 12 }}>Your bank said no this time. Nothing was taken. Try again or use another card.</p>
           </motion.div>
         )}
       </AnimatePresence>
       {!fail && (
-        <St i={7} style={{ ...abs(30, 588), display: 'flex', gap: 8 }}>
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} style={{ position: 'relative', width: 48, height: 48, borderRadius: 16, display: 'grid', placeItems: 'center', background: i === 0 && landed ? 'var(--pink)' : 'transparent', transition: 'background-color 200ms ease' }}>
-              {!(i === 0 && landed) && <EmptySlot fill="#1C1C1C" />}
-              {i === 0 && landed && <motion.span initial={{ opacity: 0, transform: 'scale(0.6)' }} animate={{ opacity: 1, transform: 'scale(1)' }} transition={{ type: 'spring', duration: 0.5, bounce: 0.2 }}><FlatStar /></motion.span>}
-            </div>
-          ))}
+        <St i={7} style={{ ...abs(30, 542), display: 'flex', gap: 8 }}>
+          {Array.from({ length: 6 }).map((_, i) => {
+            const filled = i === 0 && landed
+            return (
+              <div key={i} style={{ position: 'relative', width: 48, height: 48, borderRadius: 16, display: 'grid', placeItems: 'center', background: filled ? 'var(--pink)' : 'transparent', boxShadow: filled ? '0 0 0 1px var(--yellow)' : 'none', transition: 'background-color 200ms ease' }}>
+                {!filled && <EmptySlot fill="#1C1C1C" />}
+                {filled && <motion.span initial={{ opacity: 0, transform: 'scale(0.6)' }} animate={{ opacity: 1, transform: 'scale(1)' }} transition={{ type: 'spring', duration: 0.5, bounce: 0.2 }}><FlatStar /></motion.span>}
+              </div>
+            )
+          })}
         </St>
       )}
-      <div style={{ ...abs(24, 696), right: 24, display: 'flex', flexDirection: 'column', gap: 10 }}>
+      {/* Figma 1065:3381: primary 270×56 + round share button 56×56, 12 apart, at (26,708) */}
+      <div style={{ ...abs(26, 708), width: 338, display: 'flex', gap: 12 }}>
         {!fail ? (<>
-          <Btn onClick={() => { set({ charms: Math.max(1, s.charms) }); go('home') }}>Add to my keychain</Btn>
-          <Btn kind="secondary" style={{ borderWidth: 1, borderColor: '#fff' }} onClick={share}>Show my friends</Btn>
-        </>) : (<>
+          <Btn style={{ width: 270, flex: 'none' }} onClick={() => { set({ charms: Math.max(1, s.charms) }); go('home') }}>Add to my Keychain</Btn>
+          <button className="share" aria-label="Share" onClick={share}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden><path d={SHARE_PATH} fill="#fff" /></svg>
+          </button>
+        </>) : (
           <Btn onClick={() => { set({ paid: 'none', failPayment: false }); back() }}>Try again</Btn>
-          <Btn kind="secondary" style={{ borderWidth: 1, borderColor: '#fff' }} onClick={() => { set({ paid: 'none' }); go('home') }}>Do it later</Btn>
-        </>)}
+        )}
       </div>
+      {fail && <div style={{ ...abs(24, 782), right: 24 }}><Link onClick={() => { set({ paid: 'none' }); go('home') }}>Do it later</Link></div>}
     </div>
   )
 }
+
+/* Blue sticker stars around the unlocked charm: Figma's own vectors (Group 15, 258×174.6 at 66,103) */
+const STAR_PATHS = [
+  'M38.4959 24.5733C40.2571 21.6088 44.7828 22.6299 45.1005 26.0634L45.9376 35.1122C46.0797 36.6477 47.1943 37.9171 48.6986 38.2565L57.5632 40.2565C60.9268 41.0153 61.3542 45.6351 58.1869 46.9982L49.8398 50.5906C48.4233 51.2002 47.5605 52.6526 47.7025 54.1881L48.5397 63.2369C48.8574 66.6704 44.5959 68.5044 42.3207 65.9134L36.3247 59.0849C35.3072 57.9261 33.6593 57.5543 32.2429 58.1639L23.8957 61.7564C20.7284 63.1195 17.6672 59.6333 19.4284 56.6688L24.0698 48.8561C24.8574 47.5304 24.7018 45.8483 23.6843 44.6895L17.6882 37.861C15.4131 35.27 17.7827 31.2813 21.1463 32.0402L30.0109 34.0402C31.5152 34.3796 33.0669 33.7118 33.8545 32.386L38.4959 24.5733Z',
+  'M220.071 126.248C220.348 123.801 223.595 123.137 224.809 125.28L228.011 130.926C228.554 131.884 229.653 132.384 230.732 132.163L237.092 130.863C239.505 130.369 241.139 133.252 239.477 135.07L235.096 139.859C234.353 140.672 234.217 141.871 234.761 142.829L237.962 148.476C239.177 150.618 236.941 153.064 234.699 152.045L228.789 149.358C227.787 148.903 226.605 149.144 225.861 149.957L221.48 154.747C219.818 156.564 216.801 155.193 217.078 152.746L217.807 146.296C217.93 145.201 217.335 144.151 216.332 143.696L210.423 141.01C208.181 139.99 208.553 136.697 210.966 136.204L217.325 134.904C218.405 134.683 219.219 133.793 219.343 132.698L220.071 126.248Z',
+  'M227.105 14.6743C228.702 12.1871 232.548 13.1959 232.719 16.1465L233.168 23.9228C233.244 25.2423 234.161 26.3628 235.44 26.6981L242.974 28.674C245.833 29.4238 246.062 33.3938 243.309 34.4677L236.052 37.2977C234.82 37.778 234.038 38.9965 234.114 40.3161L234.563 48.0923C234.734 51.043 231.029 52.4878 229.157 50.2009L224.223 44.1737C223.385 43.1509 221.985 42.7836 220.753 43.2638L213.496 46.0939C210.743 47.1677 208.224 44.0906 209.82 41.6034L214.028 35.0483C214.742 33.936 214.658 32.4904 213.821 31.4676L208.887 25.4404C207.015 23.1534 209.163 19.8068 212.022 20.5566L219.556 22.5325C220.835 22.8678 222.184 22.3417 222.898 21.2294L227.105 14.6743Z',
+  'M45.837 142.049C45.991 140.084 48.5687 139.465 49.5987 141.144L52.3132 145.571C52.7739 146.322 53.6658 146.692 54.5226 146.486L59.5716 145.272C61.4874 144.811 62.8732 147.071 61.594 148.57L58.2227 152.52C57.6506 153.19 57.5751 154.152 58.0357 154.904L60.7503 159.33C61.7803 161.01 60.0591 163.026 58.2385 162.273L53.4404 160.287C52.6262 159.95 51.6876 160.176 51.1155 160.846L47.7442 164.796C46.465 166.294 44.0154 165.28 44.1694 163.316L44.5753 158.139C44.6442 157.261 44.1396 156.438 43.3254 156.101L38.5273 154.115C36.7067 153.362 36.9139 150.719 38.8297 150.258L43.8787 149.044C44.7355 148.838 45.3622 148.104 45.4311 147.226L45.837 142.049Z',
+]
+function BlueStars({ show }: { show: boolean }) {
+  return (
+    <svg width="258" height="174.576" viewBox="0 0 258 174.576" aria-hidden style={{ position: 'absolute', left: 66, top: 103, overflow: 'visible' }}>
+      {STAR_PATHS.map((d, i) => (
+        <path key={i} d={d} fill="#84C5F7" style={{ transformBox: 'fill-box', transformOrigin: 'center', opacity: show ? 1 : 0,
+          transform: show ? 'scale(1) rotate(0deg)' : `scale(0.55) rotate(${i % 2 ? 28 : -28}deg)`,
+          transition: `opacity 160ms ease ${60 + i * 70}ms, transform 520ms cubic-bezier(0.34, 1.4, 0.64, 1) ${60 + i * 70}ms` }} />
+      ))}
+    </svg>
+  )
+}
+const SHARE_PATH = 'M20.25 10.5V19.5C20.25 19.8978 20.092 20.2794 19.8107 20.5607C19.5294 20.842 19.1478 21 18.75 21H5.25C4.85218 21 4.47064 20.842 4.18934 20.5607C3.90804 20.2794 3.75 19.8978 3.75 19.5V10.5C3.75 10.1022 3.90804 9.72064 4.18934 9.43934C4.47064 9.15804 4.85218 9 5.25 9H7.5C7.69891 9 7.88968 9.07902 8.03033 9.21967C8.17098 9.36032 8.25 9.55109 8.25 9.75C8.25 9.94891 8.17098 10.1397 8.03033 10.2803C7.88968 10.421 7.69891 10.5 7.5 10.5H5.25V19.5H18.75V10.5H16.5C16.3011 10.5 16.1103 10.421 15.9697 10.2803C15.829 10.1397 15.75 9.94891 15.75 9.75C15.75 9.55109 15.829 9.36032 15.9697 9.21967C16.1103 9.07902 16.3011 9 16.5 9H18.75C19.1478 9 19.5294 9.15804 19.8107 9.43934C20.092 9.72064 20.25 10.1022 20.25 10.5ZM8.78063 6.53063L11.25 4.06031V12.75C11.25 12.9489 11.329 13.1397 11.4697 13.2803C11.6103 13.421 11.8011 13.5 12 13.5C12.1989 13.5 12.3897 13.421 12.5303 13.2803C12.671 13.1397 12.75 12.9489 12.75 12.75V4.06031L15.2194 6.53063C15.3601 6.67136 15.551 6.75042 15.75 6.75042C15.949 6.75042 16.1399 6.67136 16.2806 6.53063C16.4214 6.38989 16.5004 6.19902 16.5004 6C16.5004 5.80098 16.4214 5.61011 16.2806 5.46938L12.5306 1.71938C12.461 1.64964 12.3783 1.59432 12.2872 1.55658C12.1962 1.51884 12.0986 1.49941 12 1.49941C11.9014 1.49941 11.8038 1.51884 11.7128 1.55658C11.6217 1.59432 11.539 1.64964 11.4694 1.71938L7.71937 5.46938C7.57864 5.61011 7.49958 5.80098 7.49958 6C7.49958 6.19902 7.57864 6.38989 7.71938 6.53062C7.86011 6.67136 8.05098 6.75042 8.25 6.75042C8.44902 6.75042 8.63989 6.67136 8.78063 6.53063Z'
 
 /* 14 ─ Home: lands with the goal live, never empty (Figma 974:255) */
 export function Home() {

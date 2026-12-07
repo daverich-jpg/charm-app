@@ -278,3 +278,15 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .cta { padding-bottom: 0; }
 
 .home-ind.dark { background: var(--black); }
+
+/* Welcome: letters rise out of their baseline 60ms apart (the svg clips them), then the stars stick on */
+.wm-group { overflow: hidden; }
+.wm-letter { animation: wm-rise 750ms cubic-bezier(0.23, 1, 0.32, 1) both; animation-delay: calc(var(--i) * 60ms + 100ms); }
+@keyframes wm-rise { from { transform: translateY(140px); } }
+.wm-star { transform-box: fill-box; transform-origin: center; animation: wm-pop 520ms cubic-bezier(0.34, 1.4, 0.64, 1) both; animation-delay: calc(var(--i) * 80ms + 420ms); }
+@keyframes wm-pop { from { opacity: 0; transform: scale(0.55) rotate(-28deg); } 30% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .wm-letter, .wm-star { animation: fadeonly 200ms ease both !important; } }
+
+/* round share button on 13 (Figma 1065:3384: 56×56, #1C1C1C, 1px outline) */
+.share { width: 56px; height: 56px; flex: none; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); display: grid; place-items: center; transition: transform 160ms var(--ease-out); }
+.share:active { transform: scale(0.94); }

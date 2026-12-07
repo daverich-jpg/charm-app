@@ -44,7 +44,7 @@ export const Icon = {
 export function StatusBar() {
   const { framed, nav } = useApp()
   return (
-    <div className={`statusbar ${nav.id === 'welcome' ? 'dark' : ''}`}>
+    <div className="statusbar">
       {framed && <span>9:41</span>}
       {framed && (
         <span className="levels" aria-hidden>
@@ -114,7 +114,9 @@ export function Charm({ name, size, drop = false, idle = false, delay = 0, style
 function SwingImg({ src, size, drop, idle, delay = 0, style, onLanded, tapOnly }: {
   src: string; size: number; drop?: boolean; idle?: boolean; delay?: number; style?: CSSProperties; onLanded?: () => void; tapOnly?: boolean
 }) {
+  const stillLanded = STILL && drop
   if (STILL) drop = false
+  useEffect(() => { if (stillLanded) onLanded?.() }, []) // eslint-disable-line
   const reduce = useReducedMotion()
   const rot = useMotionValue(0)
   const y = useMotionValue(drop && !reduce ? -60 : 0)
